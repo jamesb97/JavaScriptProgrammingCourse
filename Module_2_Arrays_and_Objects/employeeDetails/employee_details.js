@@ -1,7 +1,28 @@
 const employees = [
-  { id: 1, name: "John Doe", age: 30, department: "IT", salary: 50000 },
-  { id: 2, name: "Alice Smith", age: 28, department: "HR", salary: 45000 },
-  { id: 3, name: "Bob Johnson", age: 35, department: "Finance", salary: 60000 },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 30,
+    department: "IT",
+    specialization: "JavaScript",
+    salary: 50000,
+  },
+  {
+    id: 2,
+    name: "Alice Smith",
+    age: 28,
+    department: "HR",
+    specialization: "JavaScript",
+    salary: 45000,
+  },
+  {
+    id: 3,
+    name: "Bob Johnson",
+    age: 35,
+    department: "Finance",
+    specialization: "Python",
+    salary: 60000,
+  },
   //... More employee records can be added here
 ];
 
@@ -23,7 +44,7 @@ function calculateTotalSalaries() {
   );
   alert(`Total Salaries: $${totalSalaries}`);
 }
-return totalSalaries;
+
 function displayHREmployees() {
   const hrEmployees = employees.filter(
     (employee) => employee.department === "HR",
@@ -48,4 +69,32 @@ function findEmployeeById(employeeId) {
     document.getElementById("employeesDetails").innerHTML =
       "no employee has been found with this ID";
   }
+}
+
+function displayJavaScriptEmployees() {
+  const javascriptEmployees = employees.filter(
+    (employee) => employee.specialization === "JavaScript",
+  );
+  const javascriptEmployeesDisplay = javascriptEmployees
+    .map(
+      (employee) =>
+        "<p>ID: " +
+        employee.id +
+        "<br>Name: " +
+        employee.name +
+        "<br>Age: " +
+        employee.age +
+        "<br>Department: " +
+        employee.department +
+        "<br>Specialization: " +
+        employee.specialization +
+        "<br>Salary: $" +
+        employee.salary +
+        "</p>",
+    )
+    .join("");
+
+  document.getElementById("employeesDetails").innerHTML =
+    javascriptEmployeesDisplay ||
+    "No employees have been found with this specialization.";
 }
