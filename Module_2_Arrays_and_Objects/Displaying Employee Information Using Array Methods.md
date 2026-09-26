@@ -2,7 +2,7 @@
 
 ## Overview
 
-In this lab, will create an employee management system. You will employ buttons to trigger functions such as displaying all employees, calculating total salaries, filtering and displaying HR department employees, and finding employees by their IDs. Will use JavaScript functions to generate dynamic lists of employees utilizing array methods like forEach, filter, reduce, and find to manage and present data interactively.
+In this lab, will create an employee management system. You will employ buttons to trigger functions such as displaying all employees, calculating total salaries, filtering and displaying HR department employees, finding employees by their IDs, and displaying employees by specialization. Will use JavaScript functions to generate dynamic lists of employees utilizing array methods like forEach, filter, reduce, and find to manage and present data interactively.
 
 ## Learning objectives
 
@@ -60,6 +60,9 @@ Note: Write the cloned folder name instead of `<repository-folder-name>`. Perfor
       </button>
       <button onclick="displayHREmployees()">Display HR Employees</button>
       <button onclick="findEmployeeById(2)">Find Employee by ID 2</button>
+      <button onclick="displayJavaScriptEmployees()">
+        Display JavaScript Specialists
+      </button>
     </div>
 
     <div id="employeesDetails"></div>
@@ -70,7 +73,7 @@ Note: Write the cloned folder name instead of `<repository-folder-name>`. Perfor
 
 - It defines buttons within a div to trigger JavaScript functions for managing an employee management system.
 
-- It includes four buttons. Clicking these buttons executes JavaScript functions to display employees, calculate total salaries, filter HR employees, and find an employee by ID.
+- It includes five buttons. Clicking these buttons executes JavaScript functions to display employees, calculate total salaries, filter HR employees, find an employee by ID, and display employees who specialize in JavaScript.
 - HTML code includes three `<div>` to showcase employee information based on user-triggered actions without the page dynamically reloading when clicking on any of the buttons.
 - script tag is used in the HTML file above `</body>` tag to include JS file in **employee_details.html**.
 
@@ -82,9 +85,30 @@ Note: After pasting the code, save the file.
 
 ```js
 const employees = [
-  { id: 1, name: "John Doe", age: 30, department: "IT", salary: 50000 },
-  { id: 2, name: "Alice Smith", age: 28, department: "HR", salary: 45000 },
-  { id: 3, name: "Bob Johnson", age: 35, department: "Finance", salary: 60000 },
+  {
+    id: 1,
+    name: "John Doe",
+    age: 30,
+    department: "IT",
+    specialization: "JavaScript",
+    salary: 50000,
+  },
+  {
+    id: 2,
+    name: "Alice Smith",
+    age: 28,
+    department: "HR",
+    specialization: "JavaScript",
+    salary: 45000,
+  },
+  {
+    id: 3,
+    name: "Bob Johnson",
+    age: 35,
+    department: "Finance",
+    specialization: "Python",
+    salary: 60000,
+  },
   //... More employee records can be added here
 ];
 ```
@@ -169,6 +193,42 @@ function findEmployeeById(employeeId) {
 
 - An if statement is employed to see whether the details for that particular ID are found and display details accordingly.
 
+6. Create **displayJavaScriptEmployees()** to display all employees whose specialization is JavaScript. Because more than one employee can have the same specialization, use the **filter** method instead of **find**. Include the below code after the previous JavaScript code.
+
+```js
+function displayJavaScriptEmployees() {
+  const javascriptEmployees = employees.filter(
+    (employee) => employee.specialization === "JavaScript",
+  );
+  const javascriptEmployeesDisplay = javascriptEmployees
+    .map(
+      (employee) =>
+        "<p>ID: " +
+        employee.id +
+        "<br>Name: " +
+        employee.name +
+        "<br>Age: " +
+        employee.age +
+        "<br>Department: " +
+        employee.department +
+        "<br>Specialization: " +
+        employee.specialization +
+        "<br>Salary: $" +
+        employee.salary +
+        "</p>",
+    )
+    .join("");
+
+  document.getElementById("employeesDetails").innerHTML =
+    javascriptEmployeesDisplay ||
+    "No employees have been found with this specialization.";
+}
+```
+
+- The filter method returns every employee whose specialization property is "JavaScript".
+- The map method creates a paragraph containing all details for each matching employee, and join combines those paragraphs for display.
+- Add a Display JavaScript Specialists button in employee_details.html with onclick="displayJavaScriptEmployees()".
+
 ## Step 3: Check the output
 
 1. To view the HTML page, right-click the **employee_details.html** file after selecting this file, then select "Open with Live Server".
@@ -212,13 +272,13 @@ Then perform commit command as given:
 
 ## Practice Task
 
-1. In this practice task, need to perform a functionality in which information can be fetched on the basis of employee's specialization as well.
+1. In this practice task, perform a functionality in which information can be fetched on the basis of an employee's specialization as well.
 
-2. For this, include one more key value pair for employees array of object inside each object as shown in the given screenshot.
+2. For this, include a `specialization` key-value pair inside each object in the employees array.
 
-3. Then, create a button to search for an employee based on the specialization.
+3. Then, create a button to search for employees based on their specialization.
 
-4. Next, create a JavaScript function to display the details of employees who have specialization in **JavaScript**. Can refer to the **findEmployeeById** function in the JavaScript code of this lab for guidance.
+4. Next, create a JavaScript function to display all details of employees who have specialization in **JavaScript**. Refer to the **findEmployeeById** function for the DOM update pattern, and use **filter** because the result can contain multiple employees.
 
 5. The output will be shown as in the given screenshot found in the lab manual.
 
