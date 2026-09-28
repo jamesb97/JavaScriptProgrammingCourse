@@ -17,16 +17,22 @@ function addBook() {
 function displayBooks() {
   let booksContainer = document.getElementById("books");
   booksContainer.innerHTML = "";
-  books.forEach((book) => {
+  books.forEach((book, index) => {
     let bookElement = document.createElement("div");
     bookElement.innerHTML = `
     <h3>${book.name}</h3>
     <p>${book.author}</p>
     <p>${book.description}</p>
     <p>${book.pages}</p>
+    <button onclick="deleteBook(${index})">Delete</button>
     `;
     booksContainer.appendChild(bookElement);
   });
+}
+
+function deleteBook(index) {
+  books.splice(index, 1);
+  displayBooks();
 }
 
 displayBooks();
