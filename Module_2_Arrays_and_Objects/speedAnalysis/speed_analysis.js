@@ -12,10 +12,10 @@ function startTest() {
 
 function endTest() {
   userInput.disabled = true;
-  userInput.value = "";
-  let userText = userInput.value;
+  let userTypedText = userInput.value;
+  let textLength = userTypedText.length;
   let testWords = testText.split(" ");
-  let userWords = userText.split(" ");
+  let userWords = userTypedText.split(" ");
   let correctWords = 0;
   for (let i = 0; i < testWords.length; i++) {
     if (testWords[i] === userWords[i]) {
@@ -23,7 +23,8 @@ function endTest() {
     }
   }
   let accuracy = (correctWords / testWords.length) * 100;
-  output.innerHTML = `Accuracy: ${accuracy}%`;
+  output.innerHTML =
+    `Accuracy: ${accuracy}%<br>Total Text Length: ${textLength} characters`;
 }
 
 startTest();

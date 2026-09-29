@@ -136,6 +136,9 @@ startTime = new Date().getTime();
                 return word !== "";
             }).length;
 
+            // Calculate the total number of characters, including spaces and punctuation
+            var textLength = userTypedText.length;
+
             var wpm = 0; // Default value
 
             if (timeElapsed !== 0 && !isNaN(typedWords)) {
@@ -146,6 +149,7 @@ startTime = new Date().getTime();
             var outputDiv = document.getElementById("output");
             outputDiv.innerHTML = "<h2>Typing Test Results:</h2>" +
                 "<p>Words Typed: " + typedWords + "</p>" +
+                "<p>Total Text Length: " + textLength + " characters</p>" +
                 "<p>Time Elapsed: " + timeElapsed.toFixed(2) + " seconds</p>" +
                 "<p>Words Per Minute (WPM): " + wpm + "</p>";
             }
@@ -221,6 +225,18 @@ Then perform commit command as given:
 After the push command, the system will prompt you to enter your username and password. Enter the username and password for the GitHub account and the password created in the first lab. After entering the credentials, all of the latest folders and files will be pushed to the GitHub repository.
 
 ## Practice Task
+
+The implementation should calculate the total length of the text captured in the `userTypedText` variable:
+
+```js
+var textLength = userTypedText.length;
+```
+
+The `length` property checks the entire text, including spaces and punctuation. Include it in the output:
+
+```js
+"<p>Total Text Length: " + textLength + " characters</p>"
+```
 
 - Can also calculate the total length of text which have captured in variable `userTypedText` that user has entered. For this, need to utilize:
 
