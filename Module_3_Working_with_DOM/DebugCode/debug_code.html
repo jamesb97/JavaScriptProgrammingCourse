@@ -3,24 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <title>Debugging Example</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 2rem;
+        line-height: 1.4;
+      }
+
+      label {
+        display: inline-block;
+        width: 10rem;
+      }
+
+      #result {
+        white-space: pre-line;
+        margin-top: 1rem;
+      }
+    </style>
   </head>
 
   <body>
     <h1>Debugging Example</h1>
-    <label for="input1">Enter Number 1:</label>
-    <input type="number" id="input1" /><br /><br />
-    <label for="input2">Enter Number 2:</label>
-    <input type="number" id="input2" /><br /><br />
+    <p>
+      Enter two values, then click Perform Operation. Open DevTools before you
+      click so execution pauses inside <code>calculate</code>. Step forward to
+      watch addition, then multiplication, then division. Type characters in
+      either field to see that string in the debugger.
+    </p>
+    <label for="input1">Enter Value 1:</label>
+    <input type="text" id="input1" placeholder="12 or abc" /><br /><br />
+    <label for="input2">Enter Value 2:</label>
+    <input type="text" id="input2" placeholder="4" /><br /><br />
     <button onclick="performOperation()">Perform Operation</button>
     <p id="result"></p>
-    <script>
-      function performOperation() {
-        const input1 = document.getElementById("input1").value;
-        const input2 = document.getElementById("input2").value;
-        const result = input1 * input2;
-        document.getElementById("result").textContent = result;
-      }
-    </script>
-    <script src="debug_code.js"></script>
+    <script src="./debug_code.js"></script>
   </body>
 </html>
