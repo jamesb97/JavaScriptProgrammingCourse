@@ -234,7 +234,7 @@ Then perform git commit as given:
 ## Practice Task
 
 1. In this practice task, need to include a button clear all tasks at once.
-2. For this, nede to create a button named **Clear All Tasks** in the HTML file.
+2. For this, need to create a button named **Clear All Tasks** in the HTML file.
 3. Then create a function to clear the tasks lists, which have stored in **tasks** array in the lab, and call this function at the time the **Clear All Tasks** button is clicked.
 
 Hint: Can empty the entire array when user clicks on the button.
