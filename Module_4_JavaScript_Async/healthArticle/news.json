@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "title": "City Clinic Opens Weekend Walk-In Hours",
+      "description": "The downtown clinic will now offer walk-in visits on Saturday mornings for routine checkups and vaccinations.",
+      "content": "The downtown clinic will now offer walk-in visits on Saturday mornings for routine checkups and vaccinations.",
+      "author": "Maya Chen",
+      "date": "2026-10-12"
+    },
+    {
+      "title": "Local Schools Add Daily Movement Breaks",
+      "description": "Elementary schools in the district will pause classes for a short activity break each afternoon.",
+      "content": "Elementary schools in the district will pause classes for a short activity break each afternoon.",
+      "author": "Andre Brooks",
+      "date": "2026-10-08"
+    },
+    {
+      "title": "Farmers Market Expands Fresh Produce Stands",
+      "description": "Three new growers will sell seasonal fruit and vegetables at the weekly market starting this month.",
+      "content": "Three new growers will sell seasonal fruit and vegetables at the weekly market starting this month.",
+      "author": "Priya Shah",
+      "date": "2026-10-03"
+    }
+  ]
+}
