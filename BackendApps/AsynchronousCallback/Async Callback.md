@@ -41,42 +41,6 @@ Note: Must have a few exercise files that will be running in the exercises.
 
 In the files explorer view `ExampleSyncIO.js`.
 
-```js
-// Requiring fs module - fs is used for File I/O
-let fs = require("fs");
-
-// Define the filenames to be read
-let filename1 = "courseDetails.json";
-let filename2 = "sampleData.json";
-
-// Function to read the first file synchronously
-function readFile1(filename1) {
-  // Reading the file Synchronously - Blocking rest of execution
-  let data = fs.readFileSync(filename1);
-  console.log("\n\nThe content of the file is \n\n" + data);
-  console.log("Completed reading file1");
-}
-
-// Function to read the second file synchronously
-function readFile2(filename2) {
-  // Reading the file Synchronously - Blocking rest of execution
-  let data = fs.readFileSync(filename2);
-  console.log("\n\nThe content of the file is \n\n" + data);
-  console.log("Completed reading file2");
-}
-
-// Log message before reading the first file
-console.log("Before reading file-1");
-readFile1(filename1);
-
-// Log message before reading the second file
-console.log("Before reading file-2");
-readFile2(filename2);
-
-// Log message after reading both files
-console.log("All done!");
-```
-
 Here is an explanation of the code in it:
 
 - **require('fs')** imports the Node.js built-in fs module, which provides the file system-related functionality.
@@ -96,54 +60,6 @@ Observe that the two files are being read synchronously, one after the other. Th
 ## Task 3: Asynchronous IO
 
 1. In the files explorer view `ExampleAsyncIO.js`.
-
-```js
-// Requiring fs module - fs is used for File I/O
-let fs = require("fs");
-
-let filename1 = "courseDetails.json";
-let filename2 = "sampleData.json";
-
-// Reading the file Asynchronously - Not blocking rest of execution
-function readFile1(filename1) {
-  // Using fs.readFile to read the file asynchronously
-  fs.readFile(filename1, (err, data) => {
-    if (err) {
-      // Logging the error if any occurs
-      console.log(err);
-    } else {
-      // Logging the content of the file if read successfully
-      console.log("\n\nThe content of the file is \n\n" + data);
-      console.log("Completed reading file1");
-    }
-  });
-}
-
-function readFile2(filename2) {
-  // Using fs.readFile to read the file asynchronously
-  fs.readFile(filename2, (err, data) => {
-    if (err) {
-      // Logging the error if any occurs
-      console.log(err);
-    } else {
-      // Logging the content of the file if read successfully
-      console.log("\n\nThe content of the file is \n\n" + data);
-      console.log("Completed reading file2");
-    }
-  });
-}
-
-// Log message before reading the first file
-console.log("Before reading the file-1");
-readFile1(filename1);
-
-// Log message before reading the second file
-console.log("Before reading the file-2");
-readFile2(filename2);
-
-// Log message after initiating the reading of both files
-console.log("All done!");
-```
 
 ### Explanation of the Code
 
@@ -172,72 +88,6 @@ All done!
 ## Task 4: Creating Callback Functions
 
 1. In the files explorer view `ExampleAsyncCallback.js`.
-
-```js
-// This method will be provided as a parameter
-function firstCallBackMethod() {
-  // Logging a message inside the callback method
-  console.log("Inside the first call back method");
-}
-
-// Log message before calling setTimeout
-console.log("Going to call setTimeout with a delay of 5 seconds");
-
-// Call the function firstCallBackMethod after a delay using setTimeout
-setTimeout(firstCallBackMethod, 5000);
-```
-
-### Explanation of the Code
-
-- **firstCallBackMethod()** is a function that logs a message "Inside the first call back method". This function will be used as a callback.
-
-- Before calling **setTimeout**, a log message "Going to call setTimeout with a delay of 5 seconds" is printed to indicate the impending timer setup.
-
-- **setTimeout(firstCallbackMethod, 5000)** schedules the execution of **firstCallBackMethod()** after a delay of 5000 milliseconds (5 seconds), allowing the rest of the code to continue executing immediately while the timer runs in the background.
-
-2. In the terminal window run the server with the following command.
-
-`node ExampleAsyncCallBack.js`
-
-setTimeout is a built-in library method which allows you to pass a method which needs to be called on timeout, as a parameter. Here firstCallBackMethod is defined and then passed as a parameter to setTimeOut. As you may have observed, the method will be called after 5 seconds. This is called **callback**.
-
-## Task 5: Promises
-
-1. In the files explorer view `asyncPromise.js`.
-
-```js
-// Requiring prompt-sync module to enable synchronous user input
-let prompt = require("prompt-sync")();
-
-// Requiring fs module - fs is used for File I/O
-let fs = require("fs");
-
-// Creating a new Promise to handle file reading
-const methCall = new Promise((resolve, reject) => {
-  // Prompting the user to input the filename
-  let filename = prompt("What is the name of the file?");
-  try {
-    // Reading the file synchronously
-    const data = fs.readFileSync(filename, { encoding: "utf8", flag: "r" });
-    // Resolving the promise with the file data if read successfully
-    resolve(data);
-  } catch (err) {
-    // Rejecting the promise if an error occurs
-    reject(err);
-  }
-});
-
-// Logging the promise object
-console.log(methCall);
-
-// Handling the resolved and rejected states of the promise
-methCall.then(
-  // Logging the file data if the promise is resolved
-  (data) => console.log(data),
-  // Logging an error message if the promise is rejected
-  (err) => console.log("Error reading file"),
-);
-```
 
 ### Explanation of the Code
 
@@ -274,43 +124,6 @@ methCall here is a promise object. When the promise is full-filled, the console 
 
 1. In the files explorer view `asyncAxiosRequest.js`.
 
-```js
-// Requiring axios module for making HTTP requests
-const axios = require("axios").default;
-
-// Function to connect to a URL and handle the response
-const connectToURL = (url) => {
-  // Sending a GET request to the specified URL using axios
-  const req = axios.get(url);
-  // Logging the initial promise object
-  console.log(req);
-  // Handling the promise resolution
-  req
-    .then((resp) => {
-      // Logging the fulfillment message
-      console.log("Fulfilled");
-      // Logging the response data
-      console.log(resp.data);
-    })
-    // Handling the promise rejection
-    .catch((err) => {
-      // Logging the rejection message with the URL
-      console.log("Rejected for url " + url);
-      // Logging the error message
-      console.log(err.toString());
-    });
-};
-
-// Valid URL
-connectToURL(
-  "https://raw.githubusercontent.com/ibm-developer-skills-network/lkpho-Cloud-applications-with-Node.js-and-React/master/CD220Labs/async_callback/sampleData.json",
-);
-// Invalid URL
-connectToURL(
-  "https://raw.githubusercontent.com/ibm-developer-skills-network/lkpho-Cloud-applications-with-Node.js-and-React/master/CD220Labs/async_callback/sampleDate.json",
-);
-```
-
 ### Explanation of the Code
 
 - `require('axios').default` imports the `axios` module, which is used for making HTTP requests.
@@ -336,32 +149,6 @@ When running the code, the first to connectToURL is an axios request to a valid 
 ## Task 7: Working with JSON
 
 1. In the files explorer view `jsonParse.js`.
-
-```js
-// Requiring axios module for making HTTP requests
-const axios = require("axios").default;
-
-// Sending a GET request to the specified URL using axios
-const req = axios.get(
-  "https://raw.githubusercontent.com/ibm-developer-skills-network/lkpho-Cloud-applications-with-Node.js-and-React/master/CD220Labs/async_callback/courseDetails.json",
-);
-// Logging the initial promise object
-console.log(req);
-// Handling the promise resolution
-req
-  .then((resp) => {
-    // Storing the response data in the courseDetails variable
-    let courseDetails = resp.data;
-    // Logging the course details as a formatted JSON string
-    console.log(JSON.stringify(courseDetails, null, 4));
-  })
-  // Handling the promise rejection
-  .catch((err) => {
-    // Logging the error message
-    console.log(err.toString());
-    // This will console log the error with the code. e.g., Error: Request failed with status code 404
-  });
-```
 
 ### Explanation of the Code
 
