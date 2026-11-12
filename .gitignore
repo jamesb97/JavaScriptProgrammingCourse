@@ -1,3 +1,5 @@
 *..theia/
 *._*
 .env
+node_modules
+.vscode
