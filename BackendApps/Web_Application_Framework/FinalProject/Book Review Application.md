@@ -231,7 +231,7 @@ Test the output on Postman and take a screenshot of the same output and save it 
 
 - Complete the code for logging in as a registered user.
 
-Hint: THe code must be valid and sign in a customer based on the username and password created in Exercise 6. It must also save the user credentials for the session as a JWT. Use the endpoint as "customer/login"
+Hint: The code must be valid and sign in a customer based on the username and password created in Exercise 6. It must also save the user credentials for the session as a JWT. Use the endpoint as "customer/login"
 
 Assessment
 
